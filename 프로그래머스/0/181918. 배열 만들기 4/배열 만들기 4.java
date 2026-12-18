@@ -7,8 +7,8 @@ class Solution {
         int i=0;
         while (i< arr.length) {
             if (stack.isEmpty()) stack.push(arr[i++]);
-            if (stack.peek() < arr[i]) {
-                stack.add(arr[i++]);
+            else if (stack.peek() < arr[i]) {
+                stack.push(arr[i++]);
             } else {
                 stack.pop();
             }
