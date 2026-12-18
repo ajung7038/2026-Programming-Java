@@ -4,16 +4,12 @@ import java.util.ArrayList;
 class Solution {
     public int[] solution(int l, int r) {
         List<Integer> lst = new ArrayList<>();
-        for (int i=l; i<=r; i++) {
-            String str = Integer.toString(i);
-            boolean flag = true;
-            for (int j=0; j<str.length(); j++) {
-                if (str.charAt(j)-'0' != 0 && str.charAt(j)-'0' != 5) {
-                    flag = false;
-                    break;
-                }
-            }
-            if (flag==true) lst.add(Integer.parseInt(str));
+        
+        int i=2;
+        int num = 5;
+        while (num <= r) {
+            if (num >= l) lst.add(num);
+            num = Integer.parseInt(Integer.toBinaryString(i++)) * 5;
         }
         
         return lst.isEmpty()? new int[]{-1} : lst.stream().mapToInt(Integer::intValue).toArray();
